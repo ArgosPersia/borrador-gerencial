@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login - Sistema Gerencial</title>
+    <link rel="stylesheet" href="css/login.css">
+</head>
+
+<body>
+<div class="tren-fondo">
+    <div class="tren arriba">
+        <span>GCO</span>
+        <span>GCO</span>
+        <span>GCO</span>
+    </div>
+    <div class="tren medio">
+        <span>GCO</span>
+        <span>GCO</span>
+        <span>GCO</span>
+    </div>
+
+</div>
+
+
+    <div class="login-container">
+        <h2>Sistema Gerencial</h2>
+        <p>Inicia sesión para continuar</p>
+
+        <form id="loginForm">
+            <label for="correo">Correo:</label>
+            <input type="email" id="correo" placeholder="ejemplo@textiles.com" required>
+
+            <label for="password">Contraseña:</label>
+            <input type="password" id="password" placeholder="••••••••" required>
+
+            <button type="submit">Iniciar sesión</button>
+        </form>
+
+        <p id="mensaje-error" class="error"></p>
+    </div>
+
+    <script src="js/login.js"></script>
+</body>
+
+</html>

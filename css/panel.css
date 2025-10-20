@@ -1,0 +1,336 @@
+/* ==== PANEL GERENCIAL ==== */
+html {
+    font-size: 13px;
+}
+
+h1,
+h2,
+h3 {
+    font-weight: 600;
+}
+
+p,
+label,
+input,
+button {
+    font-size: 0.9rem;
+}
+
+body {
+    font-family: "Segoe UI", sans-serif;
+    background-color: #f5f7fb;
+    margin: 0;
+    color: #333;
+}
+
+.dashboard {
+    display: flex;
+    height: 100vh;
+}
+
+/* ====== BARRA LATERAL ====== */
+.sidebar {
+    background: #002b5b;
+    color: white;
+    width: 240px;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+}
+
+.sidebar h2 {
+    text-align: center;
+    margin-bottom: 25px;
+    font-size: 18px;
+    letter-spacing: 0.5px;
+}
+
+.sidebar ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar li {
+    padding: 12px;
+    margin: 8px 0;
+    background: #00509d;
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    transition: background 0.3s;
+}
+
+.sidebar li:hover,
+.sidebar li.active {
+    background: #0074d9;
+}
+
+/* ====== CONTENIDO PRINCIPAL ====== */
+.main-content {
+    flex: 1;
+    padding: 30px 40px;
+    overflow-y: auto;
+}
+
+/* ====== ENCABEZADO ====== */
+.header {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-end;
+    border-bottom: 2px solid #ccc;
+    padding-bottom: 10px;
+    margin-bottom: 25px;
+}
+
+.header h3 {
+    margin: 0;
+    font-size: 16px;
+    color: #00509d;
+}
+
+.header p {
+    margin: 4px 0 0;
+    font-weight: 500;
+    color: #0074d9;
+    font-size: 14px;
+}
+
+/* ====== FORMULARIO ====== */
+.formulario {
+    background: white;
+    padding: 25px 30px;
+    border-radius: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    max-width: 600px;
+    margin: auto;
+}
+
+.formulario h2 {
+    text-align: center;
+    margin-bottom: 20px;
+    color: #002b5b;
+}
+
+.form-grupo {
+    margin-bottom: 15px;
+}
+
+label {
+    display: block;
+    font-weight: 600;
+    margin-bottom: 6px;
+    color: #333;
+}
+
+input,
+textarea {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ccc;
+    border-radius: 6px;
+    font-size: 14px;
+}
+
+textarea {
+    resize: none;
+}
+
+.btn-guardar {
+    background: #0074d9;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    width: 100%;
+    font-size: 16px;
+    transition: background 0.3s;
+}
+
+.btn-guardar:hover {
+    background: #005fa3;
+}
+
+/* ====== SCROLL ====== */
+.main-content::-webkit-scrollbar {
+    width: 8px;
+}
+
+.main-content::-webkit-scrollbar-thumb {
+    background: #ccc;
+    border-radius: 8px;
+}
+
+/* ==== Estilo para el contenedor de gráficas ==== */
+#contenedor-graficas {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+    gap: 25px;
+    justify-content: center;
+    align-items: start;
+    padding: 20px;
+}
+
+#contenedor-graficas canvas {
+    max-width: 420px;
+    max-height: 280px;
+    margin: 0 auto;
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 18px;
+    box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+    transition: transform 0.2s ease;
+}
+
+#contenedor-graficas canvas:hover {
+    transform: scale(1.03);
+}
+
+/* ==== Ventana modal personalizada ==== */
+.modal {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+    justify-content: center;
+    align-items: center;
+    z-index: 999;
+}
+
+.modal-content {
+    background: #fff;
+    color: #333;
+    padding: 25px 35px;
+    border-radius: 12px;
+    width: 350px;
+    text-align: center;
+    animation: aparecer 0.3s ease;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+}
+
+.modal-content h3 {
+    color: #00509d;
+    margin-top: 0;
+}
+
+.modal-content button {
+    margin-top: 15px;
+    background-color: #0074d9;
+    color: white;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.modal-content button:hover {
+    background-color: #005fa3;
+}
+
+@keyframes aparecer {
+    from {
+        transform: scale(0.8);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* ===== MODAL ===== */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.45);
+    display: none;
+    justify-content: center;
+    align-items: center;
+    z-index: 1000;
+    transition: all 0.2s ease-in-out;
+}
+
+.modal-box {
+    background: #ffffff;
+    padding: 25px 30px;
+    border-radius: 10px;
+    text-align: center;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    animation: popup 0.25s ease;
+    width: 340px;
+}
+
+.modal-box h3 {
+    color: #1e90ff;
+    font-size: 18px;
+    margin-bottom: 10px;
+}
+
+.modal-box p {
+    color: #444;
+    font-size: 14px;
+}
+
+.btn-modal {
+    margin-top: 15px;
+    background: #1e90ff;
+    color: white;
+    border: none;
+    padding: 8px 18px;
+    border-radius: 6px;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.btn-modal:hover {
+    background: #166ec2;
+}
+
+@keyframes popup {
+    from {
+        transform: scale(0.9);
+        opacity: 0;
+    }
+
+    to {
+        transform: scale(1);
+        opacity: 1;
+    }
+}
+
+/* ===== GRAFICAS ===== */
+.graficas-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(380px, 1fr));
+    gap: 20px;
+    padding: 10px;
+}
+
+canvas {
+    background: #fff;
+    border-radius: 10px;
+    padding: 10px;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    transition: transform 0.2s;
+}
+
+canvas:hover {
+    transform: scale(1.02);
+}
+.grafico-contenedor {
+    max-width: 650px;
+    margin: 25px auto;
+}
+
+.formulario {
+    font-size: 0.9rem; /* 🔹 reduce el tamaño general del texto */
+}

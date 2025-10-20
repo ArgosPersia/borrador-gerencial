@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Panel Gerencial</title>
+    <link rel="stylesheet" href="css/panel.css">
+</head>
+
+<body>
+    <div class="dashboard">
+        <!-- ===== Barra lateral ===== -->
+        <aside class="sidebar">
+            <h2>Menú</h2>
+            <ul>
+                <li id="btnFormulario" class="active">📋 Formulario</li>
+                <li id="btnGraficos">📊 Gráficos</li>
+                <li id="btnSalir">🚪 Cerrar sesión</li>
+            </ul>
+        </aside>
+
+        <!-- ===== Contenido principal ===== -->
+        <main class="main-content">
+            <div class="header">
+                <h3 id="saludo">Hola, [Usuario]</h3>
+                <p id="area">Área: Analítica – Contraloría</p>
+            </div>
+
+            <div id="contenido">
+                <div class="formulario">
+                    <h2>📋 Registro de Datos - Analítica – Contraloría</h2>
+                    <form id="formDatos">
+                        <div class="form-grupo">
+                            <label>Fecha del registro</label>
+                            <input type="date" id="fecha" required>
+                        </div>
+
+                        <div class="form-grupo">
+                            <label>Producción mensual (unidades)</label>
+                            <input type="number" id="produccion" required>
+                        </div>
+
+                        <div class="form-grupo">
+                            <label>Costo total de materiales ($)</label>
+                            <input type="number" id="costo" required>
+                        </div>
+
+                        <div class="form-grupo">
+                            <label>Gastos operativos ($)</label>
+                            <input type="number" id="gastos" required>
+                        </div>
+
+                        <div class="form-grupo">
+                            <label>Rentabilidad (%)</label>
+                            <input type="number" id="rentabilidad" required>
+                        </div>
+
+                        <div class="form-grupo">
+                            <label>Observaciones</label>
+                            <textarea id="observaciones" rows="3"></textarea>
+                        </div>
+
+                        <button class="btn-guardar" type="submit">Guardar Datos</button>
+                    </form>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <!-- Modal -->
+    <div id="modal" class="modal">
+        <div class="modal-content">
+            <h3 id="modal-titulo"></h3>
+            <p id="modal-texto"></p>
+            <button id="modal-btn">Aceptar</button>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script src="js/panel.js"></script>
+</body>
+
+</html>
